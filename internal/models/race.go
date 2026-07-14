@@ -6,6 +6,6 @@ type Race struct {
 	Round     int
 	GrandPrix string
 	Country   string
-
-	RaceDate time.Time
+	Circuit   string
+	RaceDate  time.Time
 }

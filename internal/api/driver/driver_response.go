@@ -1,4 +1,4 @@
-package api
+package driver
 
 type DriverstandingsResponse struct {
 	MRData MRData `json:"MRData"`

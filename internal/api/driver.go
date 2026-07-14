@@ -1,6 +1,7 @@
 package api
 
 import (
+	"F1Dashboard/internal/api/driver"
 	"F1Dashboard/internal/models"
 	"encoding/json"
 	"fmt"
@@ -21,7 +22,7 @@ func (c *Client) GetDriverStandings(season string) ([]models.Driver, error) {
 		return nil, fmt.Errorf("status code: %d", resp.StatusCode)
 	}
 
-	var driverResp DriverstandingsResponse
+	var driverResp driver.DriverstandingsResponse
 	err = json.NewDecoder(resp.Body).Decode(&driverResp)
 	if err != nil {
 		return nil, err
