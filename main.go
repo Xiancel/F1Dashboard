@@ -24,4 +24,11 @@ func main() {
 	for _, q := range r {
 		fmt.Printf("%+v\n", q)
 	}
+
+	nr, err := client.GetNextRace()
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Printf("\n%+v\n", nr)
 }
