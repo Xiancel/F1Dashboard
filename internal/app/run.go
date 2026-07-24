@@ -22,7 +22,6 @@ func (a *App) Run() error {
 			return err
 		}
 	}
-	return nil
 }
 
 func menu() {
