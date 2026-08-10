@@ -1,10 +1,10 @@
-package driver
+package driver_responses
 
 type DriverstandingsResponse struct {
-	MRData MRData `json:"MRData"`
+	MRData DriverStandingMRData `json:"MRData"`
 }
 
-type MRData struct {
+type DriverStandingMRData struct {
 	StandingsTable StandingsTable `json:"StandingsTable"`
 }
 
