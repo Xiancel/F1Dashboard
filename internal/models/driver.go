@@ -17,3 +17,11 @@ type DriverInfo struct {
 	DateOfBirth time.Time
 	Nationality string
 }
+
+type DriverCareerStats struct {
+	Name        string
+	Wins        int
+	SecondPlace int
+	ThirdPlace  int
+	Podiums     int
+}

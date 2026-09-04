@@ -103,3 +103,67 @@ func (c *Client) GetDriverInfo(driverid string) (models.DriverInfo, error) {
 
 	return driver, nil
 }
+
+func (c *Client) GetDriverCareerStats(driverid string) (models.DriverCareerStats, error) {
+
+	winsResp, err := c.getDriverResultsByPosition(driverid, 1)
+	if err != nil {
+		return models.DriverCareerStats{}, err
+	}
+	secondResp, err := c.getDriverResultsByPosition(driverid, 2)
+	if err != nil {
+		return models.DriverCareerStats{}, err
+	}
+
+	thirdResp, err := c.getDriverResultsByPosition(driverid, 3)
+	if err != nil {
+		return models.DriverCareerStats{}, err
+	}
+
+	info, err := c.GetDriverInfo(driverid)
+	if err != nil {
+		return models.DriverCareerStats{}, err
+	}
+
+	wins, err := strconv.Atoi(winsResp.MRData.Total)
+	if err != nil {
+		return models.DriverCareerStats{}, err
+	}
+	secondPlace, err := strconv.Atoi(secondResp.MRData.Total)
+	if err != nil {
+		return models.DriverCareerStats{}, err
+	}
+	thirdPlace, err := strconv.Atoi(thirdResp.MRData.Total)
+	if err != nil {
+		return models.DriverCareerStats{}, err
+	}
+
+	podiums := wins + secondPlace + thirdPlace
+	driver := models.DriverCareerStats{
+		Name:        info.Name,
+		Wins:        wins,
+		SecondPlace: secondPlace,
+		ThirdPlace:  thirdPlace,
+		Podiums:     podiums,
+	}
+
+	return driver, nil
+}
+
+func (c *Client) getDriverResultsByPosition(driverid string, position int) (driver_responses.DriverCareerStatsResponse, error) {
+	url := fmt.Sprintf("%s/drivers/%s/results/%d/?format=json", c.BaseURL, driverid, position)
+	resp, err := c.Client.Get(url)
+	if err != nil {
+		return driver_responses.DriverCareerStatsResponse{}, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return driver_responses.DriverCareerStatsResponse{}, fmt.Errorf("status code: %d", resp.StatusCode)
+	}
+	var driverResp driver_responses.DriverCareerStatsResponse
+	err = json.NewDecoder(resp.Body).Decode(&driverResp)
+	if err != nil {
+		return driver_responses.DriverCareerStatsResponse{}, err
+	}
+	return driverResp, nil
+}
