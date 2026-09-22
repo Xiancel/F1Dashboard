@@ -10,7 +10,7 @@ type ConstructorHandler struct {
 	client *api.Client
 }
 
-func (h ConstructorHandler) RegisterRoutes(r chi.Router) {
+func (h *ConstructorHandler) RegisterRoutes(r chi.Router) {
 	r.Group(func(r chi.Router) {
 		r.Get("/constructors", h.GetConstructorStandings)
 	})

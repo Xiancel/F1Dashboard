@@ -10,7 +10,7 @@ type ResultHandler struct {
 	client *api.Client
 }
 
-func (h ResultHandler) RegisterRoutes(r chi.Router) {
+func (h *ResultHandler) RegisterRoutes(r chi.Router) {
 	r.Group(func(r chi.Router) {
 		r.Get("/raceResult/{id}", h.GetRaceResult)
 	})
