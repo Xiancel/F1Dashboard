@@ -61,7 +61,7 @@ func (a *App) choice(choise int) error {
 		}
 		fmt.Printf("\n%+v\n", nextRace)
 	case 4:
-		return nil
+		return fmt.Errorf("GG")
 	default:
 		fmt.Println("unknow command")
 	}
