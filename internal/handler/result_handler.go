@@ -29,7 +29,7 @@ func (h *ResultHandler) GetRaceResult(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	data := pages.RaceResult{
+	data := pages.RaceResultPage{
 		Race: race,
 	}
 

@@ -2,6 +2,6 @@ package pages
 
 import "F1Dashboard/internal/models"
 
-type RaceResult struct {
+type RaceResultPage struct {
 	Race models.RaceResult
 }
