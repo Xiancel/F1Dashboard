@@ -10,7 +10,7 @@ import (
 )
 
 func (c *Client) GetRaceResult(RaceNumber string) (models.RaceResult, error) {
-	url := fmt.Sprintf("%s/2026/%s/results/?format=json", c.BaseURL, RaceNumber)
+	url := fmt.Sprintf("%s/current/%s/results/?format=json", c.BaseURL, RaceNumber)
 	resp, err := c.Client.Get(url)
 	if err != nil {
 		return models.RaceResult{}, err
