@@ -1,69 +1,100 @@
 package app
 
 import (
+	"bufio"
 	"fmt"
+	"os"
 	"strconv"
+	"strings"
 	"time"
 )
 
+var reader *bufio.Reader = bufio.NewReader(os.Stdin)
+
+func getStrInput(prompt string) string {
+	fmt.Print(prompt)
+	input, _ := reader.ReadString('\n')
+	return strings.TrimSpace(input)
+}
+
+func getIntInput(prompt string) int {
+	for {
+		fmt.Print(prompt)
+		input, _ := reader.ReadString('\n')
+		input = strings.TrimSpace(input)
+
+		//check spaces
+		if strings.ContainsAny(input, " \t") {
+			fmt.Println("\nInvalid Input: Enter without spaces.")
+			return -1
+		}
+
+		//chech integer input
+		var value int
+		_, err := fmt.Sscanf(input, "%d", &value)
+		if err != nil {
+			fmt.Println("\nInvalid Input: Enter integer value.")
+			continue
+		}
+		return value
+	}
+}
+
 func (a *App) Run() error {
 	for {
-		menu()
+		ClearScreen()
+		Menu()
+		choice := getIntInput("> ")
 
-		fmt.Print("> ")
-		var c int
-
-		_, err := fmt.Scan(&c)
-		if err != nil {
-			return err
-		}
-
-		if err := a.choice(c); err != nil {
-			return err
+		switch choice {
+		case 1:
+			if err := a.driverMenu(); err != nil {
+				return err
+			}
+		case 4:
+			fmt.Println("Goodbye!")
+			return nil
+		default:
+			fmt.Println("\nInvalid Choice.")
 		}
 	}
 }
 
-func menu() {
-	fmt.Println("======================================")
-	fmt.Println("         Formula 1 Dashboard")
-	fmt.Println("======================================")
+func (a *App) driverMenu() error {
+	for {
+		ClearScreen()
+		DriverMenu()
+		choice := getIntInput("> ")
+		if choice == 4 {
+			return nil
+		}
 
-	fmt.Println("1. Driver standings")
-	fmt.Println("2. Calendar")
-	fmt.Println("3. Next Race")
-	fmt.Println("4. Exit")
+		if err := a.driverChoice(choice); err != nil {
+			fmt.Println("Error: ", err)
+		}
+
+		fmt.Println("\nPress Enter to continue...")
+		reader.ReadString('\n')
+	}
 }
 
-func (a *App) choice(choise int) error {
+func (a *App) driverChoice(choice int) error {
 	season := strconv.Itoa(time.Now().Year())
-	switch choise {
+	switch choice {
 	case 1:
-		drivers, err := a.client.GetDriverStandings(season)
-		if err != nil {
-			return err
-		}
-		for _, d := range drivers {
-			fmt.Printf("%+v\n", d)
-		}
+		return a.outputDriverStanding(season)
 	case 2:
-		race, err := a.client.GetRaces(season)
-		if err != nil {
-			return err
-		}
-		for _, r := range race {
-			fmt.Printf("%+v\n", r)
-		}
+		fmt.Println("Input Driver: ")
+		driverID := getStrInput("> ")
+		return a.outputDriverInfo(driverID)
 	case 3:
-		nextRace, err := a.client.GetNextRace()
-		if err != nil {
-			return err
-		}
-		fmt.Printf("\n%+v\n", nextRace)
+		fmt.Println("Input Driver: ")
+		driverID := getStrInput("> ")
+		return a.outputDriverCareerStats(driverID)
 	case 4:
-		return fmt.Errorf("GG")
+		return nil
 	default:
-		fmt.Println("unknow command")
+		fmt.Println("Invalid choice")
+		return nil
 	}
-	return nil
 }
