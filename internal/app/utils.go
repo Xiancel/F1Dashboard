@@ -49,7 +49,7 @@ func Menu() {
 	fmt.Println("======================================")
 
 	fmt.Println("1. Driver")
-	fmt.Println("2. Calendar")
+	fmt.Println("2. Constructor")
 	fmt.Println("3. Race")
 	fmt.Println("4. Exit")
 }
@@ -63,6 +63,15 @@ func DriverMenu() {
 	fmt.Println("2. Driver Info")
 	fmt.Println("3. Driver Career Stats")
 	fmt.Println("4. Back")
+}
+
+func ConstructorMenu() {
+	fmt.Println("======================================")
+	fmt.Println("         Constructor")
+	fmt.Println("======================================")
+
+	fmt.Println("1. Constructor Standings")
+	fmt.Println("2. Back")
 }
 
 func ClearScreen() {

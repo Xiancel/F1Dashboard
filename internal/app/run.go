@@ -10,6 +10,7 @@ import (
 )
 
 var reader *bufio.Reader = bufio.NewReader(os.Stdin)
+var season = strconv.Itoa(time.Now().Year())
 
 func getStrInput(prompt string) string {
 	fmt.Print(prompt)
@@ -51,6 +52,9 @@ func (a *App) Run() error {
 			if err := a.driverMenu(); err != nil {
 				return err
 			}
+		case 2:
+			if err := a.constructorMenu(); err != nil {
+			}
 		case 4:
 			fmt.Println("Goodbye!")
 			return nil
@@ -78,8 +82,25 @@ func (a *App) driverMenu() error {
 	}
 }
 
+func (a *App) constructorMenu() error {
+	for {
+		ClearScreen()
+		ConstructorMenu()
+		choice := getIntInput("> ")
+		if choice == 2 {
+			return nil
+		}
+
+		if err := a.constructorChoice(choice); err != nil {
+			fmt.Println("Error: ", err)
+		}
+
+		fmt.Println("\nPress Enter to continue...")
+		reader.ReadString('\n')
+	}
+}
+
 func (a *App) driverChoice(choice int) error {
-	season := strconv.Itoa(time.Now().Year())
 	switch choice {
 	case 1:
 		return a.outputDriverStanding(season)
@@ -92,6 +113,17 @@ func (a *App) driverChoice(choice int) error {
 		driverID := getStrInput("> ")
 		return a.outputDriverCareerStats(driverID)
 	case 4:
+		return nil
+	default:
+		fmt.Println("Invalid choice")
+		return nil
+	}
+}
+func (a *App) constructorChoice(choice int) error {
+	switch choice {
+	case 1:
+		return a.outputConstructorStandings(season)
+	case 2:
 		return nil
 	default:
 		fmt.Println("Invalid choice")
